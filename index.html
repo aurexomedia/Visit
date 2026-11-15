@@ -94,6 +94,23 @@ details p{margin:.6em 0 0;color:var(--muted)}
 .contact a small{display:block;font-weight:400;color:var(--muted)}
 footer{padding:28px 0;color:var(--muted);font-size:.95rem}
 .wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#1fa855;color:#fff;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.28);z-index:5}
+
+.pf-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 26px}
+.pf-tab{font:600 16px Hind,sans-serif;padding:10px 20px;border-radius:999px;border:2px solid var(--text);background:transparent;color:var(--text);cursor:pointer}
+.pf-tab[aria-selected="true"]{background:var(--rani);border-color:var(--rani);color:#fff}
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.pf-card{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:0;padding:0;cursor:pointer;color:#fff;background:linear-gradient(160deg,var(--rani),#ff7a3d 55%,#ffcf4a);box-shadow:0 6px 18px rgba(31,18,51,.18);transition:transform .2s}
+.pf-card:hover{transform:translateY(-4px)}
+.pf-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pf-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),transparent 55%)}
+.pf-play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--rani);display:grid;place-items:center;font-size:22px;z-index:2;padding-left:4px}
+.pf-cap{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;text-align:left;font:600 14px/1.3 Hind,sans-serif}
+.pf-modal{position:fixed;inset:0;z-index:20;background:rgba(15,8,28,.88);display:none;align-items:center;justify-content:center;padding:16px}
+.pf-modal.open{display:flex}
+.pf-box{position:relative;width:min(380px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px}
+.pf-frame{width:100%;height:min(78vh,680px);border:0;border-radius:18px;background:#000}
+.pf-close{align-self:flex-end;border:0;background:#fff;color:#1f1233;font:600 15px Hind,sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer}
+.pf-open{color:#fff;text-align:center;font-size:.9rem}
 </style>
 </head>
 <body>
@@ -101,7 +118,7 @@ footer{padding:28px 0;color:var(--muted);font-size:.95rem}
 <div class="wrap">
 <div class="top">
 <a class="logo" href="#">Aurexo Media</a>
-<nav aria-label="Main"><a href="#services">Shoots</a><a href="#pricing">Price</a><a href="#areas">Cities</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#services">Shoots</a><a href="#portfolio">Portfolio</a><a href="#pricing">Price</a><a href="#areas">Cities</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
 </div>
 <div class="hero-grid">
 <div>
@@ -133,6 +150,15 @@ footer{padding:28px 0;color:var(--muted);font-size:.95rem}
 <article class="tile t5"><span class="ic">🚗</span><h3>Car delivery shoot</h3><p>New car delivery reel: the key handover, the first drive and everyone around the new car.</p></article>
 <article class="tile t6"><span class="ic">✨</span><h3>Another occasion?</h3><p>Tell us your idea on WhatsApp and we will plan the reel with you.</p></article>
 </div>
+</div>
+</section>
+
+<section class="sec alt" id="portfolio">
+<div class="wrap">
+<h2>Our portfolio</h2>
+<p>Dekhiye hamare kuch reels. Kisi bhi reel par tap karke video yahin chalaiye.</p>
+<div class="pf-tabs" role="tablist" aria-label="Portfolio categories" id="pfTabs"></div>
+<div class="pf-grid" id="pfGrid"></div>
 </div>
 </section>
 
@@ -208,6 +234,66 @@ footer{padding:28px 0;color:var(--muted);font-size:.95rem}
 <footer>
 <div class="wrap">© 2026 Aurexo Media. Reel shoot and editing in Indore, Ujjain and Dewas. Founders: Ayush Astaya and Yash Bairagi.</div>
 </footer>
+<div class="pf-modal" id="pfModal" role="dialog" aria-modal="true" aria-label="Reel player">
+<div class="pf-box">
+<button class="pf-close" id="pfClose" type="button">✕ Close</button>
+<iframe class="pf-frame" id="pfFrame" title="Reel video" allow="autoplay; fullscreen" allowfullscreen></iframe>
+<a class="pf-open" id="pfOpen" href="#" target="_blank" rel="noopener">Video na chale to Google Drive me kholein</a>
+</div>
+</div>
+<script>
+(function(){
+/* Naya video add karna ho: neeche kisi category me Drive file ID daalein */
+var PORTFOLIO=[
+{name:"Birthday Reels",label:"Birthday reel",ids:["1PF1WIm9PlqZE0qbMbY_a_-3oUEoX7M4g","1adXIEo8TFqaqacnZzvk6uJjXbm7J-Vmu","1mawkrxNArwFuIhFzkMb32ijuCRC6ImdP","138P6768yvRDc5UCyu6k80-WVtshBD1r1","1eDsqbDbdFQXJ2HXwVvxZ8pNdBW81crgf","1miJ-ixUMhRifaTG4vTdmrRAbEaVmrqEi"]},
+{name:"Car Delivery",label:"Car delivery reel",ids:["1FK7oxgFLRDp1YyT0rhLke2bhu_vh1cCf","1XVF8G02PPxyXlIugecxOJXvgbNAhSgCw","1bOnlqITWSlWBvnNVazh7BBEHX49XJsZf","1OX1ExGAZKXUKuTuZTelenvr1_Awp1195"]}
+];
+var tabs=document.getElementById('pfTabs'),grid=document.getElementById('pfGrid'),
+modal=document.getElementById('pfModal'),frame=document.getElementById('pfFrame'),
+openA=document.getElementById('pfOpen'),lastBtn=null;
+var cats=[{name:"All",label:""}].concat(PORTFOLIO);
+function render(cat){
+  grid.innerHTML='';
+  PORTFOLIO.forEach(function(c){
+    if(cat!=="All"&&c.name!==cat)return;
+    c.ids.forEach(function(id,i){
+      var b=document.createElement('button');
+      b.type='button';b.className='pf-card';
+      b.setAttribute('aria-label','Play '+c.label+' '+(i+1));
+      b.innerHTML='<img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id='+id+'&sz=w480" onerror="this.remove()"><span class="pf-play" aria-hidden="true">▶</span><span class="pf-cap">'+c.label+' '+(i+1)+'</span>';
+      b.addEventListener('click',function(){openVideo(id,b)});
+      grid.appendChild(b);
+    });
+  });
+}
+cats.forEach(function(c,i){
+  var t=document.createElement('button');
+  t.type='button';t.className='pf-tab';t.setAttribute('role','tab');
+  t.setAttribute('aria-selected',i===0?'true':'false');t.textContent=c.name;
+  t.addEventListener('click',function(){
+    tabs.querySelectorAll('.pf-tab').forEach(function(x){x.setAttribute('aria-selected','false')});
+    t.setAttribute('aria-selected','true');render(c.name);
+  });
+  tabs.appendChild(t);
+});
+function openVideo(id,btn){
+  lastBtn=btn;
+  frame.src='https://drive.google.com/file/d/'+id+'/preview';
+  openA.href='https://drive.google.com/file/d/'+id+'/view';
+  modal.classList.add('open');
+  document.getElementById('pfClose').focus();
+}
+function closeVideo(){
+  modal.classList.remove('open');
+  frame.src='about:blank'; /* video band ho jata hai */
+  if(lastBtn)lastBtn.focus();
+}
+document.getElementById('pfClose').addEventListener('click',closeVideo);
+modal.addEventListener('click',function(e){if(e.target===modal)closeVideo()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeVideo()});
+render("All");
+})();
+</script>
 <a class="wa" href="https://wa.me/919183551192?text=Hi%20Aurexo%20Media%2C%20I%20want%20to%20book%20a%20reel%20shoot">WhatsApp</a>
 </body>
 </html>
